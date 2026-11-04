@@ -1034,8 +1034,7 @@
     margin: 2rem 0;
 }
 
-.post-content figure img,
-.post-content img {
+.post-content figure img {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -1052,4 +1051,18 @@
     font-size: .85rem;
     color: #9a9a9a;
     text-align: center;
+}
+
+/*---Author bio photo: hamesha chhoti gol photo----------*/
+
+.post-content .post-bio img {
+    width: 72px;
+    height: 72px;
+    max-width: 72px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--hover-color);
+    box-shadow: none;
+    margin: 0;
 }

@@ -64,14 +64,17 @@
         return "bx-book-open";
     };
 
-    const cover = (p) => {
-        if (p.image) {
-            return `<img src="${esc(BASE + p.image)}" alt="${esc(p.title)}" loading="lazy">`;
-        }
-        return `<div class="blog-cover-art" aria-hidden="true">
+    const coverArt = (p) => `<div class="blog-cover-art" aria-hidden="true">
                     <i class='bx ${categoryIcon(p.category)}'></i>
                     <span class="blog-cover-word">${esc(p.category || "Blog")}</span>
                 </div>`;
+
+    // Image na mile (ya abhi upload na hui ho) to design wala cover khud aa jata hai
+    const cover = (p) => {
+        if (p.image) {
+            return `<img src="${esc(BASE + p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.outerHTML=this.nextElementSibling.innerHTML"><template>${coverArt(p)}</template>`;
+        }
+        return coverArt(p);
     };
 
     const card = (p, featured) => {
@@ -121,9 +124,8 @@
                     <p>Try a different word or category.</p>
                 </div>`;
             } else {
-                // naya post bara (featured) dikhta hai jab koi filter/search na ho
-                const showFeatured = activeCat === "All" && !q && list.length > 1;
-                grid.innerHTML = list.map((p, i) => card(p, showFeatured && i === 0)).join("");
+                // sab posts barabar cards mein grid ke andar
+                grid.innerHTML = list.map((p) => card(p, false)).join("");
             }
             countEl.textContent = `${list.length} ${list.length === 1 ? "article" : "articles"}`;
         };
