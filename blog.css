@@ -475,6 +475,49 @@
     margin: .9rem 0 1.1rem;
     font-weight: 500;
 }
+/*---Blog card: heading 2 line, description 3 line----------*/
+
+/* heading sirf 2 line, baaqi "..." */
+.blog-card h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+/*---Article images: sahi size, pichki nahi----------*/
+
+.post-content figure {
+    margin: 2rem 0;
+}
+
+.post-content figure img,
+.post-content img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+.post-content figure figcaption {
+    margin-top: .7rem;
+    font-size: .85rem;
+    color: #9a9a9a;
+    text-align: center;
+}
+/* description sirf 3 line, baaqi "..." */
+.blog-card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
 
 .post-lead {
     color: #cfcfcf;
