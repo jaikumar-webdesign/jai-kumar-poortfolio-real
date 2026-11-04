@@ -33,6 +33,16 @@
       "source": "/wordpress-websites.html",
       "destination": "/wordpress-websites",
       "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug.html",
+      "destination": "/blog/:slug",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -55,6 +65,14 @@
     {
       "source": "/wordpress-websites",
       "destination": "/wordpress-websites.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug.html"
     }
   ],
   "headers": [
