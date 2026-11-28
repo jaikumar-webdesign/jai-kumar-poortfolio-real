@@ -30,13 +30,15 @@
     /* =====================================================
        DARK / LIGHT MODE
        -----------------------------------------------------
-       Header mein chaand/suraj wala button. Visitor ki pasand
-       browser mein yaad rehti hai. Default: dark (site ka asli look).
+       Header mein chaand/suraj wala button.
+       Website hamesha DARK mode mein khulti hai. Visitor light
+       chune to sirf usi visit mein (pages badalne par) yaad rehta hai;
+       browser band karke dobara aaye to phir dark.
        Light mode ke rang neeche LIGHT_CSS mein badal sakte hain.
        ===================================================== */
     const root = document.documentElement;
-    const getSaved = () => { try { return localStorage.getItem("theme"); } catch (e) { return null; } };
-    const save = (v) => { try { localStorage.setItem("theme", v); } catch (e) { /* private mode */ } };
+    const getSaved = () => { try { return sessionStorage.getItem("theme"); } catch (e) { return null; } };
+    const save = (v) => { try { sessionStorage.setItem("theme", v); } catch (e) { /* private mode */ } };
     root.dataset.theme = getSaved() === "light" ? "light" : "dark";
 
     const L = 'html[data-theme="light"]';
@@ -70,6 +72,14 @@
         .theme-toggle{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--text-color);display:inline-grid;place-items:center;font-size:1.5rem;cursor:pointer;flex-shrink:0;margin-left:1.5rem;transition:background .3s,color .3s,border-color .3s,transform .4s}
         .theme-toggle:hover{background:var(--hover-color);color:var(--on-accent,#1b0618);border-color:var(--hover-color);transform:rotate(-20deg)}
         ${L} .theme-toggle{border-color:var(--line)}
+        /* Header: neeche wale content jitni chaurai + bada logo */
+        /* Sticky aur bina sticky dono mein header ka size bilkul same */
+        header,header.sticky{padding:16px 4.5%}
+        header .logo{display:inline-flex;align-items:center;flex-shrink:0}
+        header .logo img,header.sticky .logo img{width:180px;max-width:none;max-height:none;height:auto;image-rendering:auto}
+        @media (max-width:1090px){header .logo img,header.sticky .logo img{width:170px}}
+        @media (max-width:480px){header .logo img,header.sticky .logo img{width:150px}}
+        @media (max-width:1090px){header,header.sticky{padding:14px 4.5%}}
         header .theme-toggle{order:2}
         header #menu-icon{order:3}
         @media (max-width:1090px){.theme-toggle{margin-left:auto;margin-right:1rem}}`;
