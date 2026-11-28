@@ -109,7 +109,7 @@
                     <a href="${IS_HOME ? "#home" : BASE + "index.html"}" class="footer-logo"><img loading="lazy" src="${BASE}logo.webp" alt="Jai Kumar - Web Designer" width="1200" height="314"></a>
                     <p>Shopify expert with 7+ years of experience in Liquid, custom themes and Shopify app extensions. I build fast stores that sell.</p>
                     <div class="footer-social">
-                        <a href="https://www.facebook.com/jaikumar.webdesign/" ${NEW_TAB} aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+                        <a href="https://www.instagram.com/jaikumar.webdesign/" ${NEW_TAB} aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
                         <a href="https://github.com/jaikumar-webdesign" ${NEW_TAB} aria-label="GitHub"><i class='bx bxl-github'></i></a>
                         <a href="https://www.behance.net/jaikumar-webdesign" ${NEW_TAB} aria-label="Behance"><i class='bx bxl-behance'></i></a>
                         <a href="https://www.linkedin.com/in/jaikumar-webdesign/" ${NEW_TAB} aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
