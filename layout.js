@@ -28,6 +28,66 @@
     const NEW_TAB = 'target="_blank" rel="noopener"';
 
     /* =====================================================
+       DARK / LIGHT MODE
+       -----------------------------------------------------
+       Header mein chaand/suraj wala button. Visitor ki pasand
+       browser mein yaad rehti hai. Default: dark (site ka asli look).
+       Light mode ke rang neeche LIGHT_CSS mein badal sakte hain.
+       ===================================================== */
+    const root = document.documentElement;
+    const getSaved = () => { try { return localStorage.getItem("theme"); } catch (e) { return null; } };
+    const save = (v) => { try { localStorage.setItem("theme", v); } catch (e) { /* private mode */ } };
+    root.dataset.theme = getSaved() === "light" ? "light" : "dark";
+
+    const L = 'html[data-theme="light"]';
+    const LIGHT_CSS = `
+        ${L}{--text-color:#2b1029;--bg-color:#fbf6f9;--second-bg-color:#ffffff;--hover-color:#d98e00;--on-accent:#1b0618;--muted:#5f4c5c;--line:rgba(43,16,41,.12);--non-box-shadow:0 6px 20px rgba(60,20,55,.12);--font-nen-text-shadow:none;color-scheme:light}
+        ${L} body{background:var(--bg-color);color:var(--text-color)}
+        ${L} :is(p,li,td,figcaption,label,small,blockquote){color:var(--muted)}
+        ${L} :is(h1,h2,h3,h4,h5,h6,strong,b,th){text-shadow:none}
+        ${L} .post-content strong{color:var(--text-color)}
+        ${L} :is(.info-box span,.main-text span,.svc-heading span,.about-content span,.svc-back,.svc-hero-stats span,.blog-hero-tag){color:var(--muted)}
+        ${L} :is(.about-content p,.home-content p,.service-box p,.svc-hero p,.svc-step p,.svc-cta p,.svc-link-card p,.footer-brand p,.footer-col ul a,.footer-bottom p,.blog-hero p,.blog-card p,.post-lead,.post-bio p,.post-toc a,.post-crumbs a){color:var(--muted)}
+        ${L} :is(.post-toc a:hover,.post-toc a.active,.footer-col ul a:hover,.footer-col ul a.current,.svc-back:hover){color:var(--hover-color)}
+        ${L} :is(.logo img,.footer-logo img){filter:brightness(0) saturate(100%)}
+        ${L} header,${L} header.sticky{background:rgba(251,246,249,.92);box-shadow:0 1px 0 var(--line),0 6px 20px rgba(60,20,55,.06);backdrop-filter:blur(10px)}
+        ${L} .navlist a{color:var(--text-color)}
+        ${L} .navlist a:hover,${L} .navlist a.active{color:var(--hover-color)}
+        ${L} .dropdown{background:#fff;box-shadow:0 12px 30px rgba(60,20,55,.15);border:1px solid var(--line)}
+        ${L} .dropdown a{color:var(--text-color)}
+        ${L} :is(#menu-icon,.btn-box .btn:not(:nth-child(2)),.btn:hover,.btn-box .btn:nth-child(2):hover,.social-icons a:hover,.port-content a i,.footer-social a:hover,.footer-cta,.back-top,.svc-btn:not(.svc-btn-outline),.svc-btn-outline:hover,.blog-filter.active,.post-content .post-btn,.post-content .post-btn--ghost:hover,.post-related-all a:hover,.svc-reel-play,.svc-reels-arrow:hover){color:var(--on-accent)}
+        ${L} :is(.services-box,.svc-card,.svc-step,.svc-other,.blog-card,.post-toc,.post-bio,.post-faq details,.review-card,.svc-cta,.post-cta,.contact form,.port-box){box-shadow:0 6px 24px rgba(60,20,55,.08);border-color:var(--line)}
+        ${L} .site-footer{background:#f3eaf1;border-top:1px solid var(--line)}
+        ${L} :is(.footer-col a,.footer-bottom p,.footer-brand p){color:var(--muted)}
+        ${L} :is(.footer-col a:hover,.footer-col a.current){color:var(--hover-color)}
+        ${L} :is(input,textarea,select){background:#fff;color:var(--text-color);border-color:var(--line)}
+        ${L} :is(input,textarea)::placeholder{color:#9a8797}
+        ${L} pre,${L} pre code{background:#1e1b2e;color:#f1f1f1}
+        ${L} :not(pre)>code{background:rgba(217,142,0,.12);color:#7a3f00}
+        ${L} .svc-reels-arrow{background:#fff;color:var(--text-color);border-color:var(--line)}
+        ${L} .svc-reels-dots button:not(.active){background:rgba(43,16,41,.2)}
+        ${L} .site-progress span{box-shadow:none}
+        .theme-toggle{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--text-color);display:inline-grid;place-items:center;font-size:1.5rem;cursor:pointer;flex-shrink:0;margin-left:1.5rem;transition:background .3s,color .3s,border-color .3s,transform .4s}
+        .theme-toggle:hover{background:var(--hover-color);color:var(--on-accent,#1b0618);border-color:var(--hover-color);transform:rotate(-20deg)}
+        ${L} .theme-toggle{border-color:var(--line)}
+        header .theme-toggle{order:2}
+        header #menu-icon{order:3}
+        @media (max-width:1090px){.theme-toggle{margin-left:auto;margin-right:1rem}}`;
+    const themeStyle = document.createElement("style");
+    themeStyle.id = "theme-style";
+    themeStyle.textContent = LIGHT_CSS;
+    document.head.appendChild(themeStyle);
+
+    const themeMeta = () => {
+        let m = document.querySelector('meta[name="theme-color"]');
+        if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
+        m.content = root.dataset.theme === "light" ? "#fbf6f9" : "#250821";
+    };
+    themeMeta();
+    const themeIcon = () => (root.dataset.theme === "light" ? "bx-moon" : "bx-sun");
+    const themeLabel = () => (root.dataset.theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+
+    /* =====================================================
        VIDEO REELS (service pages par "Watch My Work" section)
        -----------------------------------------------------
        Har reel ka YouTube link "url" mein paste karein.
@@ -91,6 +151,7 @@
                 <img src="${BASE}logo.webp" alt="Jai Kumar – Shopify Expert &amp; Web Designer logo" width="1200" height="314" fetchpriority="high">
             </a>
             <ul class="navlist">${items}</ul>
+            <button class="theme-toggle" type="button" aria-label="${themeLabel()}" title="${themeLabel()}"><i class='bx ${themeIcon()}'></i></button>
             <button id="menu-icon" type="button" aria-label="Open menu" aria-expanded="false"><i class='bx bx-menu'></i></button>
         </header>`;
     }
@@ -151,6 +212,18 @@
     // Header foran (script header ke theek neeche laga hai)
     const headerSlot = document.querySelector("#site-header");
     if (headerSlot) headerSlot.outerHTML = headerHTML();
+
+    // Dark/Light button click
+    document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".theme-toggle");
+        if (!btn) return;
+        root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+        save(root.dataset.theme);
+        themeMeta();
+        btn.innerHTML = `<i class='bx ${themeIcon()}'></i>`;
+        btn.setAttribute("aria-label", themeLabel());
+        btn.title = themeLabel();
+    });
 
     /* ---------- Scroll progress line (top par) ----------
        Blog article par blog.js apni line chalata hai,

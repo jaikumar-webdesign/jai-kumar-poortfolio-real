@@ -905,7 +905,7 @@ section {
     }
     header,
     header.sticky {
-        padding: 15px 5%;
+        padding: 8px 3%;
     }
     footer {
         padding: 15px 5%;
@@ -1015,7 +1015,7 @@ section {
 
 @media (max-width: 480px) {
     .logo img {
-        max-width: 45%;
+        max-width: 60%;
         max-height: 30%;
     }
 }
