@@ -27,6 +27,24 @@
     const SERVICE = body.dataset.service || "";
     const NEW_TAB = 'target="_blank" rel="noopener"';
 
+    /* =====================================================
+       VIDEO REELS (service pages par "Watch My Work" section)
+       -----------------------------------------------------
+       Har reel ka YouTube link "url" mein paste karein.
+       Koi bhi link chalega: youtube.com/shorts/...,
+       youtube.com/watch?v=... ya youtu.be/...
+       "url" khaali ho to wo reel nahi dikhegi.
+       Saari reels khaali hon to section hi nahi dikhega.
+
+       Optional: services: ["shopify-app-extensions"]
+       likhein to wo reel sirf un pages par dikhegi.
+       ===================================================== */
+    const REELS = [
+        { url: "https://www.youtube.com/shorts/MJa7fPkxygc", title: "Custom Shopify Stores That Sell" },
+        { url: "https://www.youtube.com/shorts/1FLzKxmO8QM", title: "Shopify Expert | Jai Kumar" },
+        { url: "https://www.youtube.com/shorts/s5baQJPADHo", title: "Shopify & WordPress Developer" }
+    ];
+
     // home page par "#about", baaqi pages par "index.html#about"
     const home = (id) => (IS_HOME ? "#" + id : BASE + "index.html#" + id);
 
@@ -164,6 +182,148 @@
         window.addEventListener("resize", onScroll);
         window.addEventListener("load", update);
         update();
+    }
+
+    /* ---------- Video reels: sirf service pages par ----------
+       Mobile: 1 reel + slider | Tablet: 2 | Laptop: 4
+       Jitni reels screen par aa sakti hain us se zyada hon,
+       tab hi arrows aur dots (slider) dikhte hain. */
+    const ytId = (url) => {
+        const m = String(url).match(/(?:shorts\/|embed\/|youtu\.be\/|[?&]v=)([\w-]{11})/);
+        return m ? m[1] : "";
+    };
+
+    function renderReels() {
+        if (PAGE !== "services") return;
+        const reels = REELS
+            .map((r) => ({ ...r, id: ytId(r.url) }))
+            .filter((r) => r.id && (!r.services || r.services.includes(SERVICE)));
+        if (!reels.length) return;
+
+        const cta = document.querySelector(".svc-cta");
+        const anchor = cta ? cta.closest("section") : document.querySelector("#site-footer, footer.site-footer");
+        if (!anchor) return;
+
+        const style = document.createElement("style");
+        style.textContent = `
+            .svc-reels{--per:4;--gap:1.5rem}
+            .svc-reels-wrap{position:relative;max-width:1200px;margin:0 auto}
+            .svc-reels-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:8px 2px 12px}
+            .svc-reels-track::-webkit-scrollbar{display:none}
+            .svc-reels-track.is-centered{justify-content:center}
+            .svc-reel-slide{scroll-snap-align:start;display:flex;justify-content:center}
+            .svc-reel{position:relative;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 35px rgba(0,0,0,.4);cursor:pointer;padding:0;transition:transform .3s,border-color .3s}
+            .svc-reel:hover{transform:translateY(-6px);border-color:var(--hover-color,#ffbc00)}
+            .svc-reel img,.svc-reel iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+            .svc-reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 45%);pointer-events:none}
+            .svc-reel.playing::after,.svc-reel.playing .svc-reel-play,.svc-reel.playing .svc-reel-title{display:none}
+            .svc-reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:66px;height:66px;border-radius:50%;background:var(--hover-color,#ffbc00);color:#111;display:grid;place-items:center;font-size:2.4rem;box-shadow:0 0 0 10px rgba(255,188,0,.2);transition:transform .3s}
+            .svc-reel:hover .svc-reel-play{transform:translate(-50%,-50%) scale(1.1)}
+            .svc-reel-title{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:2;color:#fff;font:600 1rem/1.4 Poppins,sans-serif;text-align:left}
+            .svc-reels-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(20,5,18,.85);color:#fff;font-size:1.8rem;display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
+            .svc-reels-arrow:hover{background:var(--hover-color,#ffbc00);color:#111}
+            .svc-reels-arrow:disabled{opacity:.3;cursor:default;background:rgba(20,5,18,.85);color:#fff}
+            .svc-reels-prev{left:-23px}.svc-reels-next{right:-23px}
+            .svc-reels-dots{display:flex;justify-content:center;gap:.5rem;margin-top:1rem}
+            .svc-reels-dots button{width:10px;height:10px;border-radius:10px;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;transition:width .3s,background .3s}
+            .svc-reels-dots button.active{width:28px;background:var(--hover-color,#ffbc00)}
+            .svc-reels:not(.has-slider) .svc-reels-arrow,.svc-reels:not(.has-slider) .svc-reels-dots{display:none}
+            @media (max-width:1000px){.svc-reels{--per:2}}
+            @media (max-width:640px){
+                .svc-reels{--per:1}
+                .svc-reel{max-width:290px}
+                .svc-reels-prev{left:0}.svc-reels-next{right:0}
+                .svc-reels-arrow{width:40px;height:40px}
+            }`;
+        document.head.appendChild(style);
+
+        const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const thumb = (r) => `
+                    <img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="${esc(r.title)}" loading="lazy" width="480" height="360">
+                    <span class="svc-reel-play"><i class='bx bx-play'></i></span>
+                    <span class="svc-reel-title">${esc(r.title)}</span>`;
+
+        const section = document.createElement("section");
+        section.className = "svc-section svc-reels";
+        section.innerHTML = `
+            <div class="svc-heading">
+                <span>Watch My Work</span>
+                <h2>Video Reels</h2>
+            </div>
+            <div class="svc-reels-wrap">
+                <button type="button" class="svc-reels-arrow svc-reels-prev" aria-label="Previous video"><i class='bx bx-chevron-left'></i></button>
+                <div class="svc-reels-track">
+                    ${reels.map((r, i) => `
+                    <div class="svc-reel-slide">
+                        <button type="button" class="svc-reel" data-i="${i}" aria-label="Play video: ${esc(r.title)}">${thumb(r)}</button>
+                    </div>`).join("")}
+                </div>
+                <button type="button" class="svc-reels-arrow svc-reels-next" aria-label="Next video"><i class='bx bx-chevron-right'></i></button>
+            </div>
+            <div class="svc-reels-dots"></div>`;
+        anchor.parentNode.insertBefore(section, anchor);
+
+        const track = section.querySelector(".svc-reels-track");
+        const slides = [...track.children];
+        const prev = section.querySelector(".svc-reels-prev");
+        const next = section.querySelector(".svc-reels-next");
+        const dotsBox = section.querySelector(".svc-reels-dots");
+
+        const perView = () => parseInt(getComputedStyle(section).getPropertyValue("--per"), 10) || 1;
+        const step = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth);
+        const current = () => Math.round(track.scrollLeft / step());
+        const pages = () => Math.max(slides.length - perView() + 1, 1);
+        const goTo = (i) => track.scrollTo({ left: Math.max(0, Math.min(i, pages() - 1)) * step() });
+
+        // Chalti hui video band karke wapas thumbnail
+        const stopAll = () => {
+            track.querySelectorAll(".svc-reel.playing").forEach((btn) => {
+                btn.classList.remove("playing");
+                btn.innerHTML = thumb(reels[btn.dataset.i]);
+            });
+        };
+
+        const update = () => {
+            const slider = slides.length > perView();
+            section.classList.toggle("has-slider", slider);
+            track.classList.toggle("is-centered", !slider);
+            if (!slider) return;
+            const n = pages(), c = Math.min(current(), n - 1);
+            if (dotsBox.children.length !== n) {
+                dotsBox.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" aria-label="Go to video ${i + 1}"></button>`).join("");
+            }
+            [...dotsBox.children].forEach((d, i) => d.classList.toggle("active", i === c));
+            prev.disabled = c <= 0;
+            next.disabled = c >= n - 1;
+        };
+
+        prev.addEventListener("click", () => { stopAll(); goTo(current() - 1); });
+        next.addEventListener("click", () => { stopAll(); goTo(current() + 1); });
+        dotsBox.addEventListener("click", (e) => {
+            const i = [...dotsBox.children].indexOf(e.target);
+            if (i > -1) { stopAll(); goTo(i); }
+        });
+
+        let t;
+        track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(update, 80); }, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+
+        // Click par hi YouTube load hota hai, is se page fast rehta hai
+        track.addEventListener("click", (e) => {
+            const btn = e.target.closest(".svc-reel");
+            if (!btn || btn.classList.contains("playing")) return;
+            stopAll();
+            const r = reels[btn.dataset.i];
+            btn.classList.add("playing");
+            btn.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${r.id}?autoplay=1&rel=0&playsinline=1" title="${esc(r.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderReels);
+    } else {
+        renderReels();
     }
 
     // Footer: page ke neeche <script>renderSiteFooter();</script> se
