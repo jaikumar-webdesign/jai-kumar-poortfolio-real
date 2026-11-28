@@ -184,7 +184,7 @@
         update();
     }
 
-    /* ---------- Video reels: sirf service pages par ----------
+    /* ---------- Video reels: home page + service pages ----------
        Mobile: 1 reel + slider | Tablet: 2 | Laptop: 4
        Jitni reels screen par aa sakti hain us se zyada hon,
        tab hi arrows aur dots (slider) dikhte hain. */
@@ -193,20 +193,39 @@
         return m ? m[1] : "";
     };
 
+    /* HD thumbnail: pehle poori khadi (9:16) HD image, na mile to
+       agli best quality. YouTube ki 120px wali khaali image bhi skip. */
+    const THUMBS = ["oardefault", "maxresdefault", "sddefault", "hqdefault"];
+    window.__reelThumb = function (img, failed) {
+        if (!failed && img.naturalWidth > 120) return;
+        const q = +img.dataset.q + 1;
+        if (q >= THUMBS.length) return;
+        img.dataset.q = q;
+        img.src = img.src.replace(/\/[a-z0-9]+\.jpg$/i, "/" + THUMBS[q] + ".jpg");
+    };
+
     function renderReels() {
-        if (PAGE !== "services") return;
+        if (PAGE !== "services" && !IS_HOME) return;
         const reels = REELS
             .map((r) => ({ ...r, id: ytId(r.url) }))
-            .filter((r) => r.id && (!r.services || r.services.includes(SERVICE)));
+            .filter((r) => r.id && (IS_HOME || !r.services || r.services.includes(SERVICE)));
         if (!reels.length) return;
 
-        const cta = document.querySelector(".svc-cta");
-        const anchor = cta ? cta.closest("section") : document.querySelector("#site-footer, footer.site-footer");
+        // Home: "My Services" ke baad | Service page: CTA box se pehle
+        let anchor;
+        if (IS_HOME) {
+            const svc = document.querySelector("#services");
+            anchor = (svc && svc.nextElementSibling) || document.querySelector("#contact") || document.querySelector("#site-footer, footer.site-footer");
+        } else {
+            const cta = document.querySelector(".svc-cta");
+            anchor = cta ? cta.closest("section") : document.querySelector("#site-footer, footer.site-footer");
+        }
         if (!anchor) return;
 
         const style = document.createElement("style");
         style.textContent = `
             .svc-reels{--per:4;--gap:1.5rem}
+            .svc-reels-home .svc-reels-wrap,.svc-reels-home .svc-reels-dots{width:100%}
             .svc-reels-wrap{position:relative;max-width:1200px;margin:0 auto}
             .svc-reels-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:8px 2px 12px}
             .svc-reels-track::-webkit-scrollbar{display:none}
@@ -239,17 +258,17 @@
 
         const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
         const thumb = (r) => `
-                    <img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="${esc(r.title)}" loading="lazy" width="480" height="360">
+                    <img src="https://i.ytimg.com/vi/${r.id}/oardefault.jpg" data-q="0" alt="${esc(r.title)}" loading="lazy" decoding="async" width="720" height="1280" onload="window.__reelThumb&&window.__reelThumb(this,0)" onerror="window.__reelThumb&&window.__reelThumb(this,1)">
                     <span class="svc-reel-play"><i class='bx bx-play'></i></span>
                     <span class="svc-reel-title">${esc(r.title)}</span>`;
 
         const section = document.createElement("section");
-        section.className = "svc-section svc-reels";
+        section.className = IS_HOME ? "svc-reels svc-reels-home" : "svc-section svc-reels";
+        if (IS_HOME) section.id = "reels";
         section.innerHTML = `
-            <div class="svc-heading">
-                <span>Watch My Work</span>
-                <h2>Video Reels</h2>
-            </div>
+            ${IS_HOME
+                ? `<div class="main-text"><span>Watch My Work</span><h2>Video Reels</h2></div>`
+                : `<div class="svc-heading"><span>Watch My Work</span><h2>Video Reels</h2></div>`}
             <div class="svc-reels-wrap">
                 <button type="button" class="svc-reels-arrow svc-reels-prev" aria-label="Previous video"><i class='bx bx-chevron-left'></i></button>
                 <div class="svc-reels-track">
