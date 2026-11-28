@@ -405,7 +405,7 @@ section {
 }
 
 .about .img-about img {
-    max-width: 400px;
+    max-width: 500px;
     height: auto;
     border-radius: 20px;
 }
@@ -456,18 +456,18 @@ section {
 }
 
 .info-about1 {
-    top: 33%;
-    left: -10%;
+    top: -10%;
+    left: -6%;
 }
 
 .info-about2 {
-    top: 0%;
-    left: 75%;
+    top: -10%;
+    left: 90%;
 }
 
 .info-about3 {
-    top: 70%;
-    left: 60%;
+    top: 80%;
+    left: 88%;
 }
 
 .img-about span {

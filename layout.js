@@ -109,6 +109,17 @@
        Optional: services: ["shopify-app-extensions"]
        likhein to wo reel sirf un pages par dikhegi.
        ===================================================== */
+    /* =====================================================
+       ABOUT SECTION VIDEO (home page)
+       -----------------------------------------------------
+       About Me ki gol photo ki jagah ye YouTube video chalti hai
+       (bina awaaz, loop). Play button dabane par poori video
+       awaaz ke saath popup mein khulti hai. "7+ / 100+ / 90+"
+       wale box waise hi rehte hain.
+       Wapas photo chahiye to link khaali kar dein: ""
+       ===================================================== */
+    const ABOUT_VIDEO = "https://youtu.be/ma-M3H6Z1gM";
+
     const REELS = [
         { url: "https://www.youtube.com/shorts/MJa7fPkxygc", title: "Custom Shopify Stores That Sell" },
         { url: "https://www.youtube.com/shorts/1FLzKxmO8QM", title: "Shopify Expert | Jai Kumar" },
@@ -422,10 +433,86 @@
         });
     }
 
+    /* ---------- About section: photo ki jagah video ---------- */
+    function renderAboutVideo() {
+        if (!IS_HOME) return;
+        const id = ytId(ABOUT_VIDEO);
+        const img = document.querySelector("#about .img-about > img");
+        if (!id || !img) return;
+
+        const style = document.createElement("style");
+        style.textContent = `
+            .about-video{position:relative;display:block;line-height:0}
+            .about-video > img{object-fit:cover}
+            .about-video-frame{position:absolute;inset:4px;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .8s;pointer-events:none;background:#000}
+            .about-video-frame.ready{opacity:1}
+            .about-video-frame iframe{position:absolute;top:50%;left:50%;height:100%;width:177.78%;transform:translate(-50%,-50%);border:0}
+            .about-video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:78px;height:78px;border-radius:50%;border:0;cursor:pointer;background:var(--hover-color,#ffbc00);color:#111;display:grid;place-items:center;font-size:2.8rem;box-shadow:0 0 0 0 rgba(255,188,0,.55);animation:aboutPulse 2s infinite;transition:transform .3s}
+            .about-video-play:hover{transform:translate(-50%,-50%) scale(1.08)}
+            @keyframes aboutPulse{70%{box-shadow:0 0 0 22px rgba(255,188,0,0)}100%{box-shadow:0 0 0 0 rgba(255,188,0,0)}}
+            .video-modal{position:fixed;inset:0;z-index:3000;background:rgba(10,2,9,.88);display:grid;place-items:center;padding:20px;backdrop-filter:blur(6px)}
+            .video-modal-box{position:relative;width:min(960px,100%);aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);background:#000}
+            .video-modal-box iframe{width:100%;height:100%;border:0;display:block}
+            .video-modal-close{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.9rem;display:grid;place-items:center;cursor:pointer}
+            @media (max-width:640px){.about-video-play{width:62px;height:62px;font-size:2.2rem}}`;
+        document.head.appendChild(style);
+
+        // Photo hata kar video ka thumbnail (HD) + chalti video
+        const wrap = document.createElement("div");
+        wrap.className = "about-video";
+        img.replaceWith(wrap);
+        img.removeAttribute("srcset");
+        img.alt = "Jai Kumar introduction video";
+        img.dataset.q = "1";
+        img.onload = () => window.__reelThumb && window.__reelThumb(img, 0);
+        img.onerror = () => window.__reelThumb && window.__reelThumb(img, 1);
+        img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+        wrap.innerHTML = `<div class="about-video-frame"></div>
+            <button type="button" class="about-video-play" aria-label="Watch Jai Kumar's video with sound"><i class='bx bx-play'></i></button>`;
+        wrap.prepend(img);
+
+        // Bina awaaz wali video tab load ho jab section screen par aaye (page fast rehta hai)
+        const frame = wrap.querySelector(".about-video-frame");
+        const loadPreview = () => {
+            if (frame.firstChild) return;
+            frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3" title="Jai Kumar video preview" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true"></iframe>`;
+            frame.firstChild.addEventListener("load", () => setTimeout(() => frame.classList.add("ready"), 900));
+        };
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver((entries) => {
+                if (entries.some((e) => e.isIntersecting)) { loadPreview(); io.disconnect(); }
+            }, { rootMargin: "200px" });
+            io.observe(wrap);
+        } else {
+            loadPreview();
+        }
+
+        // Play button: poori video awaaz ke saath popup mein
+        const closeModal = () => {
+            const m = document.querySelector(".video-modal");
+            if (m) m.remove();
+            document.removeEventListener("keydown", onKey);
+        };
+        const onKey = (e) => { if (e.key === "Escape") closeModal(); };
+        wrap.querySelector(".about-video-play").addEventListener("click", () => {
+            const modal = document.createElement("div");
+            modal.className = "video-modal";
+            modal.setAttribute("role", "dialog");
+            modal.setAttribute("aria-label", "Jai Kumar video");
+            modal.innerHTML = `<button type="button" class="video-modal-close" aria-label="Close video"><i class='bx bx-x'></i></button>
+                <div class="video-modal-box"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Jai Kumar video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+            modal.addEventListener("click", (e) => { if (!e.target.closest(".video-modal-box")) closeModal(); });
+            document.body.appendChild(modal);
+            document.addEventListener("keydown", onKey);
+            modal.querySelector(".video-modal-close").focus();
+        });
+    }
+
+    const onReady = () => { renderReels(); renderAboutVideo(); };
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", renderReels);
+        document.addEventListener("DOMContentLoaded", onReady);
     } else {
-        renderReels();
+        onReady();
     }
 
     // Footer: page ke neeche <script>renderSiteFooter();</script> se
