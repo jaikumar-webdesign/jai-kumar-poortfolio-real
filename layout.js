@@ -110,7 +110,7 @@
                     <p>Shopify expert with 7+ years of experience in Liquid, custom themes and Shopify app extensions. I build fast stores that sell.</p>
                     <div class="footer-social">
                         <a href="https://www.facebook.com/jaikumar.webdesign/" ${NEW_TAB} aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
-                        <a href="https://github.com/Jaikumar112/" ${NEW_TAB} aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                        <a href="https://github.com/jaikumar-webdesign" ${NEW_TAB} aria-label="GitHub"><i class='bx bxl-github'></i></a>
                         <a href="https://www.behance.net/jaikumar-webdesign" ${NEW_TAB} aria-label="Behance"><i class='bx bxl-behance'></i></a>
                         <a href="https://www.linkedin.com/in/jaikumar-webdesign/" ${NEW_TAB} aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
                         <a href="https://www.youtube.com/@jaikumar-webdesign" ${NEW_TAB} aria-label="YouTube"><i class='bx bxl-youtube'></i></a>
