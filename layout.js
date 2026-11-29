@@ -122,8 +122,12 @@
 
     const REELS = [
         { url: "https://www.youtube.com/shorts/MJa7fPkxygc", title: "Custom Shopify Stores That Sell" },
-        { url: "https://www.youtube.com/shorts/1FLzKxmO8QM", title: "Shopify Expert | Jai Kumar" },
-        { url: "https://www.youtube.com/shorts/s5baQJPADHo", title: "Shopify & WordPress Developer" }
+        { url: "https://www.youtube.com/shorts/IpabudyoVLo", title: "Portfolio project video" },
+        { url: "https://www.youtube.com/shorts/2mJNiVDO_GA", title: "Portfolio project video" },
+        { url: "https://www.youtube.com/shorts/FLaGTe6f4jI", title: "Portfolio project video" },
+         { url: "https://www.youtube.com/shorts/s5baQJPADHo", title: "Shopify & WordPress Developer" },
+        { url: "https://www.youtube.com/shorts/Db8rWX8bE3g", title: "Portfolio project video" },
+        { url: "https://www.youtube.com/shorts/1FLzKxmO8QM", title: "Shopify Expert | Jai Kumar" }
     ];
 
     // home page par "#about", baaqi pages par "index.html#about"
@@ -328,11 +332,9 @@
             .svc-reel{position:relative;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 35px rgba(0,0,0,.4);cursor:pointer;padding:0;transition:transform .3s,border-color .3s}
             .svc-reel:hover{transform:translateY(-6px);border-color:var(--hover-color,#ffbc00)}
             .svc-reel img,.svc-reel iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
-            .svc-reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 45%);pointer-events:none}
-            .svc-reel.playing::after,.svc-reel.playing .svc-reel-play,.svc-reel.playing .svc-reel-title{display:none}
-            .svc-reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:66px;height:66px;border-radius:50%;background:var(--hover-color,#ffbc00);color:#111;display:grid;place-items:center;font-size:2.4rem;box-shadow:0 0 0 10px rgba(255,188,0,.2);transition:transform .3s}
+            .svc-reel.playing .svc-reel-play{display:none}
+            .svc-reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:58px;height:58px;border-radius:50%;background:rgba(255,188,0,.92);color:#111;display:grid;place-items:center;font-size:2.2rem;box-shadow:0 0 0 8px rgba(255,188,0,.18),0 6px 18px rgba(0,0,0,.35);transition:transform .3s}
             .svc-reel:hover .svc-reel-play{transform:translate(-50%,-50%) scale(1.1)}
-            .svc-reel-title{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:2;color:#fff;font:600 1rem/1.4 Poppins,sans-serif;text-align:left}
             .svc-reels-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(20,5,18,.85);color:#fff;font-size:1.8rem;display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
             .svc-reels-arrow:hover{background:var(--hover-color,#ffbc00);color:#111}
             .svc-reels-arrow:disabled{opacity:.3;cursor:default;background:rgba(20,5,18,.85);color:#fff}
@@ -352,9 +354,8 @@
 
         const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
         const thumb = (r) => `
-                    <img src="https://i.ytimg.com/vi/${r.id}/oardefault.jpg" data-q="0" alt="${esc(r.title)}" loading="lazy" decoding="async" width="720" height="1280" onload="window.__reelThumb&&window.__reelThumb(this,0)" onerror="window.__reelThumb&&window.__reelThumb(this,1)">
-                    <span class="svc-reel-play"><i class='bx bx-play'></i></span>
-                    <span class="svc-reel-title">${esc(r.title)}</span>`;
+                    <img src="https://i.ytimg.com/vi/${r.id}/oardefault.jpg" data-q="0" alt="${esc(r.title)}" decoding="async" width="720" height="1280" onload="window.__reelThumb&&window.__reelThumb(this,0)" onerror="window.__reelThumb&&window.__reelThumb(this,1)">
+                    <span class="svc-reel-play"><i class='bx bx-play'></i></span>`;
 
         const section = document.createElement("section");
         section.className = IS_HOME ? "svc-reels svc-reels-home" : "svc-section svc-reels";
