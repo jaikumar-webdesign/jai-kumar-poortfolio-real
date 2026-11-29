@@ -66,7 +66,7 @@
         ${L} :is(input,textarea)::placeholder{color:#9a8797}
         ${L} pre,${L} pre code{background:#1e1b2e;color:#f1f1f1}
         ${L} :not(pre)>code{background:rgba(217,142,0,.12);color:#7a3f00}
-        ${L} .svc-reels-arrow{background:#fff;color:var(--text-color);border-color:var(--line)}
+        ${L} .svc-reels-arrow:hover{background:var(--text-color);border-color:var(--text-color);color:#fff}
         ${L} .svc-reels-dots button:not(.active){background:rgba(43,16,41,.2)}
         ${L} .site-progress span{box-shadow:none}
         .theme-toggle{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--text-color);display:inline-grid;place-items:center;font-size:1.5rem;cursor:pointer;flex-shrink:0;margin-left:1.5rem;transition:background .3s,color .3s,border-color .3s,transform .4s}
@@ -125,7 +125,7 @@
         { url: "https://www.youtube.com/shorts/IpabudyoVLo", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/2mJNiVDO_GA", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/FLaGTe6f4jI", title: "Portfolio project video" },
-         { url: "https://www.youtube.com/shorts/s5baQJPADHo", title: "Shopify & WordPress Developer" },
+        { url: "https://www.youtube.com/shorts/s5baQJPADHo", title: "Shopify & WordPress Developer" },
         { url: "https://www.youtube.com/shorts/Db8rWX8bE3g", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/1FLzKxmO8QM", title: "Shopify Expert | Jai Kumar" }
     ];
@@ -291,9 +291,10 @@
         return m ? m[1] : "";
     };
 
-    /* HD thumbnail: pehle poori khadi (9:16) HD image, na mile to
-       agli best quality. YouTube ki 120px wali khaali image bhi skip. */
-    const THUMBS = ["oardefault", "maxresdefault", "sddefault", "hqdefault"];
+    /* Thumbnail: wahi jo YouTube par video ka thumbnail hai.
+       Pehle HD (maxres), na mile to agli best quality.
+       YouTube ki 120px wali khaali image bhi skip hoti hai. */
+    const THUMBS = ["maxresdefault", "sddefault", "hqdefault"];
     window.__reelThumb = function (img, failed) {
         if (!failed && img.naturalWidth > 120) return;
         const q = +img.dataset.q + 1;
@@ -335,9 +336,9 @@
             .svc-reel.playing .svc-reel-play{display:none}
             .svc-reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:58px;height:58px;border-radius:50%;background:rgba(255,188,0,.92);color:#111;display:grid;place-items:center;font-size:2.2rem;box-shadow:0 0 0 8px rgba(255,188,0,.18),0 6px 18px rgba(0,0,0,.35);transition:transform .3s}
             .svc-reel:hover .svc-reel-play{transform:translate(-50%,-50%) scale(1.1)}
-            .svc-reels-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(20,5,18,.85);color:#fff;font-size:1.8rem;display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
-            .svc-reels-arrow:hover{background:var(--hover-color,#ffbc00);color:#111}
-            .svc-reels-arrow:disabled{opacity:.3;cursor:default;background:rgba(20,5,18,.85);color:#fff}
+            .svc-reels-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:50px;height:50px;border-radius:50%;border:2px solid var(--hover-color,#ffbc00);background:var(--hover-color,#ffbc00);color:#111;box-shadow:0 0 0 6px rgba(255,188,0,.18),0 8px 22px rgba(0,0,0,.45);font-size:1.8rem;display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
+            .svc-reels-arrow:hover{background:#fff;border-color:#fff;color:#111}
+            .svc-reels-arrow:disabled{opacity:.35;cursor:default;background:var(--hover-color,#ffbc00);color:#111;box-shadow:none}
             .svc-reels-prev{left:-23px}.svc-reels-next{right:-23px}
             .svc-reels-dots{display:flex;justify-content:center;gap:.5rem;margin-top:1rem}
             .svc-reels-dots button{width:10px;height:10px;border-radius:10px;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;transition:width .3s,background .3s}
@@ -354,7 +355,7 @@
 
         const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
         const thumb = (r) => `
-                    <img src="https://i.ytimg.com/vi/${r.id}/oardefault.jpg" data-q="0" alt="${esc(r.title)}" decoding="async" width="720" height="1280" onload="window.__reelThumb&&window.__reelThumb(this,0)" onerror="window.__reelThumb&&window.__reelThumb(this,1)">
+                    <img src="https://i.ytimg.com/vi/${r.id}/maxresdefault.jpg" data-q="0" alt="${esc(r.title)}" decoding="async" width="720" height="1280" onload="window.__reelThumb&&window.__reelThumb(this,0)" onerror="window.__reelThumb&&window.__reelThumb(this,1)">
                     <span class="svc-reel-play"><i class='bx bx-play'></i></span>`;
 
         const section = document.createElement("section");
@@ -464,7 +465,7 @@
         img.replaceWith(wrap);
         img.removeAttribute("srcset");
         img.alt = "Jai Kumar introduction video";
-        img.dataset.q = "1";
+        img.dataset.q = "0";
         img.onload = () => window.__reelThumb && window.__reelThumb(img, 0);
         img.onerror = () => window.__reelThumb && window.__reelThumb(img, 1);
         img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
