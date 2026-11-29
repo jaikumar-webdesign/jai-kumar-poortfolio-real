@@ -120,14 +120,30 @@
        ===================================================== */
     const ABOUT_VIDEO = "https://youtu.be/ma-M3H6Z1gM";
 
+    /* =====================================================
+       SERVICE PAGE VIDEO (page ke upar, right side)
+       -----------------------------------------------------
+       Kisi aur service page par bhi video lagani ho to yahan
+       us page ka naam aur YouTube link add karein, jaise:
+       "shopify-store-development": "https://youtu.be/XXXX",
+       ===================================================== */
+    const SERVICE_VIDEOS = {
+        "shopify-app-extensions": "https://youtu.be/r97Q38DfBBw",
+        "liquid-theme-customization": "https://youtu.be/wIgjggxRKtg",
+        "speed-seo-optimization": "https://youtu.be/fChOwrKcyW0",
+        "shopify-store-development": "https://youtu.be/CFA2GvGX3Rc",
+        "wordpress-websites": "https://www.youtube.com/watch?v=PWAPlRncXFQ"
+    };
+
     const REELS = [
-        { url: "https://www.youtube.com/shorts/MJa7fPkxygc", title: "Custom Shopify Stores That Sell" },
+        { url: "https://youtube.com/shorts/fON-Tik94Eo?feature=share", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/IpabudyoVLo", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/2mJNiVDO_GA", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/FLaGTe6f4jI", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/s5baQJPADHo", title: "Shopify & WordPress Developer" },
         { url: "https://www.youtube.com/shorts/Db8rWX8bE3g", title: "Portfolio project video" },
-        { url: "https://www.youtube.com/shorts/1FLzKxmO8QM", title: "Shopify Expert | Jai Kumar" }
+        { url: "https://www.youtube.com/shorts/1FLzKxmO8QM", title: "Shopify Expert | Jai Kumar" },
+         { url: "https://www.youtube.com/shorts/MJa7fPkxygc", title: "Custom Shopify Stores That Sell" }
     ];
 
     // home page par "#about", baaqi pages par "index.html#about"
@@ -510,7 +526,57 @@
         });
     }
 
-    const onReady = () => { renderReels(); renderAboutVideo(); };
+    /* ---------- Service page: hero ke right side video ---------- */
+    function renderServiceVideo() {
+        if (PAGE !== "services") return;
+        const id = ytId(SERVICE_VIDEOS[SERVICE] || "");
+        const hero = document.querySelector(".svc-hero");
+        if (!id || !hero) return;
+
+        const style = document.createElement("style");
+        style.textContent = `
+            .svc-hero.has-video{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:4rem;row-gap:2.5rem;align-items:center}
+            .svc-hero.has-video > .svc-hero-content,.svc-hero.has-video > .svc-hero-stats{grid-column:1}
+            .svc-hero.has-video > .svc-hero-content{align-self:end}
+            .svc-hero.has-video > .svc-hero-stats{align-self:start}
+            .svc-hero-video{grid-column:2;grid-row:1 / span 2;position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:2px solid rgba(255,188,0,.55);box-shadow:0 0 0 8px rgba(255,188,0,.08),0 25px 60px rgba(0,0,0,.5);cursor:pointer;padding:0}
+            .svc-hero-video img,.svc-hero-video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+            .svc-hero-video::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 50%);pointer-events:none}
+            .svc-hero-video.playing::after,.svc-hero-video.playing .svc-hero-video-play,.svc-hero-video.playing .svc-hero-video-tag{display:none}
+            .svc-hero-video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:76px;height:76px;border-radius:50%;background:var(--hover-color,#ffbc00);color:#111;display:grid;place-items:center;font-size:2.8rem;box-shadow:0 0 0 0 rgba(255,188,0,.55);animation:svcVidPulse 2s infinite;transition:transform .3s}
+            .svc-hero-video:hover .svc-hero-video-play{transform:translate(-50%,-50%) scale(1.08)}
+            @keyframes svcVidPulse{70%{box-shadow:0 0 0 22px rgba(255,188,0,0)}100%{box-shadow:0 0 0 0 rgba(255,188,0,0)}}
+            .svc-hero-video-tag{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:30px;background:rgba(0,0,0,.6);color:#fff;font:600 .9rem Poppins,sans-serif;backdrop-filter:blur(4px)}
+            .svc-hero-video-tag i{color:var(--hover-color,#ffbc00);font-size:1.1rem}
+            @media (max-width:991px){
+                .svc-hero.has-video{grid-template-columns:1fr}
+                .svc-hero.has-video > .svc-hero-content,.svc-hero.has-video > .svc-hero-stats,.svc-hero-video{grid-column:1;grid-row:auto}
+                .svc-hero-video{order:2;max-width:640px}
+                .svc-hero.has-video > .svc-hero-stats{order:3}
+            }
+            @media (max-width:640px){.svc-hero-video-play{width:60px;height:60px;font-size:2.2rem}}`;
+        document.head.appendChild(style);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "svc-hero-video";
+        btn.setAttribute("aria-label", "Play video");
+        btn.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" data-q="0" alt="${(hero.querySelector("h1") || {}).textContent || "Service"} video" width="1280" height="720" fetchpriority="high"
+                onload="window.__reelThumb&&window.__reelThumb(this,0)" onerror="window.__reelThumb&&window.__reelThumb(this,1)">
+            <span class="svc-hero-video-play"><i class='bx bx-play'></i></span>
+            <span class="svc-hero-video-tag"><i class='bx bxl-youtube'></i> Watch Video</span>`;
+        hero.classList.add("has-video");
+        hero.appendChild(btn);
+
+        // Click par wahi jagah video awaaz ke saath chalti hai
+        btn.addEventListener("click", () => {
+            if (btn.classList.contains("playing")) return;
+            btn.classList.add("playing");
+            btn.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        });
+    }
+
+    const onReady = () => { renderReels(); renderAboutVideo(); renderServiceVideo(); };
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", onReady);
     } else {
