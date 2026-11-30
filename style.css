@@ -2643,6 +2643,9 @@ section {
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     padding: .8rem .2rem 1.4rem;
+    /* snap ki jagah padding ke saath match: load par khud scroll na ho
+       (warna Google PageSpeed mein "NO_LCP" error aata hai) */
+    scroll-padding-inline: .2rem;
     scrollbar-width: none;
 }
 

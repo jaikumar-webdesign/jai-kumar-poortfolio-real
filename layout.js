@@ -136,14 +136,13 @@
     };
 
     const REELS = [
-        { url: "https://youtube.com/shorts/fON-Tik94Eo?feature=share", title: "Portfolio project video" },
+        { url: "https://www.youtube.com/shorts/MJa7fPkxygc", title: "Custom Shopify Stores That Sell" },
         { url: "https://www.youtube.com/shorts/IpabudyoVLo", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/2mJNiVDO_GA", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/FLaGTe6f4jI", title: "Portfolio project video" },
         { url: "https://www.youtube.com/shorts/s5baQJPADHo", title: "Shopify & WordPress Developer" },
         { url: "https://www.youtube.com/shorts/Db8rWX8bE3g", title: "Portfolio project video" },
-        { url: "https://www.youtube.com/shorts/1FLzKxmO8QM", title: "Shopify Expert | Jai Kumar" },
-         { url: "https://www.youtube.com/shorts/MJa7fPkxygc", title: "Custom Shopify Stores That Sell" }
+        { url: "https://www.youtube.com/shorts/1FLzKxmO8QM", title: "Shopify Expert | Jai Kumar" }
     ];
 
     // home page par "#about", baaqi pages par "index.html#about"
@@ -342,7 +341,7 @@
             .svc-reels{--per:4;--gap:1.5rem}
             .svc-reels-home .svc-reels-wrap,.svc-reels-home .svc-reels-dots{width:100%}
             .svc-reels-wrap{position:relative;max-width:1200px;margin:0 auto}
-            .svc-reels-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:8px 2px 12px}
+            .svc-reels-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scroll-behavior:smooth;scrollbar-width:none;padding:8px 2px 12px}
             .svc-reels-track::-webkit-scrollbar{display:none}
             .svc-reels-track.is-centered{justify-content:center}
             .svc-reel-slide{scroll-snap-align:start;display:flex;justify-content:center}
@@ -537,9 +536,9 @@
         style.textContent = `
             .svc-hero.has-video{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:4rem;row-gap:2.5rem;align-items:center}
             .svc-hero.has-video > .svc-hero-content,.svc-hero.has-video > .svc-hero-stats{grid-column:1}
-            .svc-hero.has-video > .svc-hero-content{align-self:end}
+            .svc-hero.has-video > .svc-hero-content{align-self:center}
             .svc-hero.has-video > .svc-hero-stats{align-self:start}
-            .svc-hero-video{grid-column:2;grid-row:1 / span 2;position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:2px solid rgba(255,188,0,.55);box-shadow:0 0 0 8px rgba(255,188,0,.08),0 25px 60px rgba(0,0,0,.5);cursor:pointer;padding:0}
+            .svc-hero-video{grid-column:2;grid-row:1;align-self:center;position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:2px solid rgba(255,188,0,.55);box-shadow:0 0 0 8px rgba(255,188,0,.08),0 25px 60px rgba(0,0,0,.5);cursor:pointer;padding:0}
             .svc-hero-video img,.svc-hero-video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
             .svc-hero-video::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 50%);pointer-events:none}
             .svc-hero-video.playing::after,.svc-hero-video.playing .svc-hero-video-play,.svc-hero-video.playing .svc-hero-video-tag{display:none}
